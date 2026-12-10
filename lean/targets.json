@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071057-90DD-CuiSunLegendreOddPowerTelescoper",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P_n(x)\\in\\mathbb{Q}[x]$ be the Legendre polynomials defined by\n$$\nP_0(x)=1,\\qquad P_1(x)=x,\\qquad\n(n+1)P_{n+1}(x)=(2n+1)xP_n(x)-nP_{n-1}(x)\\quad(n\\ge 1).\n$$\n\nFor each positive integer $m$, do there exist polynomials $f_i(s)\\in\\mathbb{Z}[s]$ of exact degree $i$ for $0\\le i<m$ with the following property? For $q\\in\\mathbb{Z}$, define\n$$\nL_m(q,t)=(2q+1)^{2m}t^m+\\sum_{i=0}^{m-1}f_i\\bigl((2q+1)^2\\bigr)t^i.\n$$\nThe same family $(f_i)_{0\\le i<m}$ must give the following identity in $\\mathbb{Q}[x]$ for every positive integer $p$.\n$$\n(1-x)^{m+1}\\sum_{n=0}^{p-1}(2n+1)^{2m+1}P_n(x)\n=pL_m(p,1-x)P_{p-1}(x)-pL_m(-p,1-x)P_p(x).\n$$",
+          "title": "Cui–Sun Conjecture 2.1 on integral telescopers for odd-power weighted Legendre sums",
+          "value": "The identity expresses every odd-power weighted Legendre sum of exponent at least three using two boundary polynomials and a common family of integral coefficients."
+        },
+        "zh": {
+          "statement": "令 $P_n(x)\\in\\mathbb{Q}[x]$ 为下列递推式定义的勒让德多项式。\n$$\nP_0(x)=1,\\qquad P_1(x)=x,\\qquad\n(n+1)P_{n+1}(x)=(2n+1)xP_n(x)-nP_{n-1}(x)\\quad(n\\ge 1).\n$$\n\n对每个正整数 $m$，是否存在一族整系数多项式 $f_i(s)\\in\\mathbb{Z}[s]$，其中 $0\\le i<m$ 且 $f_i$ 的次数恰为 $i$，使得下述恒等式成立？对 $q\\in\\mathbb{Z}$，定义\n$$\nL_m(q,t)=(2q+1)^{2m}t^m+\\sum_{i=0}^{m-1}f_i\\bigl((2q+1)^2\\bigr)t^i.\n$$\n要求同一族 $(f_i)_{0\\le i<m}$ 对每个正整数 $p$ 都满足以下 $\\mathbb{Q}[x]$ 中的恒等式。\n$$\n(1-x)^{m+1}\\sum_{n=0}^{p-1}(2n+1)^{2m+1}P_n(x)\n=pL_m(p,1-x)P_{p-1}(x)-pL_m(-p,1-x)P_p(x).\n$$",
+          "title": "Cui–Sun 猜想 2.1：以奇次幂加权的勒让德多项式和",
+          "value": "该恒等式把权重指数为任意不小于 3 的奇数的勒让德多项式和，化为两个端点多项式与一族通用的整系数多项式所给出的表达式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Li-Li Cui",
+          "Zhi-Hong Sun"
+        ],
+        "locator": "§2, Conjecture 2.1 and the displayed definition of Lₘ, printed and PDF p. 10. The initial values and recurrence are in §1, equation (1.1), p. 1.",
+        "path": "README.md",
+        "prior_credit": "Cui and Sun prove the cases m = 1 and 2 in Corollary 2.1 (equation (2.4), pp. 5–6) and Corollary 2.5 (p. 8) after clearing the displayed denominators. Theorem 2.4 (pp. 9–10) and Theorem 2.5 (p. 10) give m = 3 and 4, respectively. TrureTuring’s pinned declaration D5.S1.Recurrence.Sun.LegendreOddPowerTelescoper.result proves the full conjecture.",
+        "revision": "c07ea9b22d5d73acfc0ab8bc77c10f5bc79c95f9",
+        "sha256": "cf78815bbb3e9eb0898afb477cc5ed899a9f1cec283d7083af4e2c76a2728e8b"
+      },
+      "state": "preparing",
+      "target_digest": "6572d71aa691f1d0d52b9524ea4b6c1bd0bcc0e8f13e73be9927433ade0b119a"
+    }
+  }
 }
