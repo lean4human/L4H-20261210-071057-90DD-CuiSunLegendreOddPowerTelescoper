@@ -24,6 +24,30 @@
           "value": "该恒等式把权重指数为任意不小于 3 的奇数的勒让德多项式和，化为两个端点多项式与一族通用的整系数多项式所给出的表达式。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero requires a nonzero constant. At p=1 the sum has a single term and the factors are P₀ and P₁. Evaluation at x=1 is included.",
+        "correspondence": {
+          "conclusion": "The cleared identity in ℚ[X] equates the weighted sum through p−1 to two signed endpoint terms with the indicated subtraction.",
+          "correspondence": "The manuscript’s q names the signed argument in the printed Lₘ. The uniform coefficient choice follows the interpretation of the single Lₘ definition and the preceding fixed-m formulas.",
+          "definitions": "The target defines the Legendre recurrence over ℚ and the signed endpoint polynomial using integral f_i evaluated at the square of the affine argument.",
+          "hypotheses": "The exponent parameter m and cutoff p are positive. At fixed m, the family has a nonzero integer polynomial of exact degree i for each 0≤i<m.",
+          "reviewer": "site-review-3NMdPPvMyN_TnccAGI2wEGubH53kMe4PqeJGegW1ugo",
+          "scope": "The target registers the positive assertion of the full conjecture. The paper proves m=1 through 4 and the separately credited TrureTuring theorem covers all positive m.",
+          "source_statement": "Conjecture 2.1, §2, printed and PDF p. 10 of arXiv:2607.12330v1. The Legendre initial values and recurrence are in §1, equation (1.1), p. 1."
+        },
+        "dependencies": "Target imports Mathlib and defines its Legendre and endpoint polynomials locally. The separate solution cites the result from the fixed TrureTuring module.",
+        "domains": "The indices use natural numbers with positivity guards on m and p. The signed endpoint input is an integer and equality takes place in ℚ[X].",
+        "evidence": {
+          "audit_sha256": "9b49feac149dbea155ca69923e513946f54460221ca2cba340cf515e4046971f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d2ac7cc914c63659c830077580176b08ebf169785db1264d872345a8116cd926"
+        },
+        "nonvacuity": "The positivity guards admit m=p=1. The explicit nonzero constraint is substantive because Lean gives natural degree zero to the zero polynomial.",
+        "preparer": "site-publication-c07ea9b22d5d73acfc0ab8bc77c10f5bc79c95f9",
+        "reviewer": "site-review-3NMdPPvMyN_TnccAGI2wEGubH53kMe4PqeJGegW1ugo",
+        "source_sha256": "cf78815bbb3e9eb0898afb477cc5ed899a9f1cec283d7083af4e2c76a2728e8b",
+        "target_digest": "6572d71aa691f1d0d52b9524ea4b6c1bd0bcc0e8f13e73be9927433ade0b119a"
+      },
       "source": {
         "authors": [
           "Li-Li Cui",
@@ -35,7 +59,7 @@
         "revision": "c07ea9b22d5d73acfc0ab8bc77c10f5bc79c95f9",
         "sha256": "cf78815bbb3e9eb0898afb477cc5ed899a9f1cec283d7083af4e2c76a2728e8b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6572d71aa691f1d0d52b9524ea4b6c1bd0bcc0e8f13e73be9927433ade0b119a"
     }
   }

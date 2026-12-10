@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first recursive branch, k=0, determines P₂ from P₀ and P₁ using exactly the n=1 recurrence.",
+      "clause": "legendre-recurrence",
+      "conclusion": "The initial polynomials are 1 and X, and this recurrence determines each subsequent polynomial in ℚ[X].",
+      "definitions": "The branch at k+2 is equation (1.1) at n=k+1, with multiplication by x and subtraction of the previous-index term.",
+      "dependencies": "C embeds rational scalars as constant polynomials, and X is the polynomial indeterminate.",
+      "hypotheses": "At every recurrence index n ≥ 1, the coefficient n+1 is positive and its inverse exists in ℚ.",
+      "nonvacuity": "The two initial values exist in ℚ[X] and no recurrence step requires dividing by zero.",
+      "quantifiers": "The recurrence is for every n ≥ 1 and has separate values for indices zero and one.",
+      "scope_and_credit": "This is the Legendre definition quoted by Cui and Sun in §1, equation (1.1), PDF p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m=1 the family contains one entry, at index zero. This entry is required to be a nonzero constant.",
+      "clause": "family-and-exact-degree",
+      "conclusion": "Every indexed polynomial is nonzero and has natural degree equal to its index, which gives the exact degree in the paper.",
+      "definitions": "The polynomial type ℤ[X] gives integer coefficients, with X taking the role of the independent indeterminate s.",
+      "dependencies": "The family uses the integer polynomial ring and its degree function. The endpoint definition consumes this same family.",
+      "hypotheses": "The premise 1 ≤ m selects the positive integers. The bounds on the coefficient index are supplied by Fin m.",
+      "nonvacuity": "For each positive m the index set is inhabited, and monomials illustrate that each exact degree is possible before imposing the identity.",
+      "quantifiers": "For every positive m there exists a family indexed by Fin m, covering exactly 0 through m−1. The cutoff binder is inside this choice.",
+      "scope_and_credit": "Cui and Sun prescribe the degree range in §2, Conjecture 2.1, p. 10. The formal statement retains the full positive-m range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m=1 this is the only lower coefficient, so retaining the nonzero conjunct matters in the first case.",
+      "clause": "nonzero-constant",
+      "conclusion": "The index-zero polynomial evaluates to its constant value at either squared endpoint and gives the term independent of t.",
+      "definitions": "Lean assigns the zero polynomial natural degree zero. The nonzero conjunct recovers the ordinary meaning of exact degree zero.",
+      "dependencies": "The comparison uses the natural degree convention in Mathlib and the source’s standalone f₀ term in Lₘ.",
+      "hypotheses": "At i=0 the coefficient ring is ℤ. Requiring degree zero and nonzero gives an integer constant with nonzero value.",
+      "nonvacuity": "Cui and Sun’s m=1 instance has nonzero constant −8 in equation (2.4) after clearing the denominator.",
+      "quantifiers": "For each positive m the universal condition on the family includes the element of Fin m with index zero.",
+      "scope_and_credit": "Cui and Sun prescribe degree zero for f₀ and display it as the constant term of Lₘ on p. 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At q=−p the affine argument is 1−2p. For m=1 the only lower term is the constant f₀.",
+      "clause": "signed-endpoint-polynomial",
+      "conclusion": "The attached range gives the source endpoint polynomial with the same highest term and the same coefficient at each lower power.",
+      "definitions": "The leading term is (2q+1)^(2m)t^m. The lower sum evaluates each f_i at (2q+1)^2 and multiplies by t^i.",
+      "dependencies": "The coefficient homomorphism Int.castRingHom ℚ is used by eval₂ before C embeds the value in ℚ[X].",
+      "hypotheses": "The signed input is an integer and t is a rational polynomial for substitution. Each lower coefficient comes from an integer polynomial.",
+      "nonvacuity": "Integer arithmetic, polynomial evaluation and substitution for t are defined for either signed endpoint.",
+      "quantifiers": "The first endpoint argument ranges over integers. One fixed m and one coefficient family define both signed evaluations.",
+      "scope_and_credit": "This is the displayed definition under Conjecture 2.1, p. 10. The frozen version uses the dummy letter q to distinguish the signed argument from the cutoff.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p=1 the sum contains only n=0 and the two endpoint factors are P₀ and P₁. Negation follows the integer cast.",
+      "clause": "uniform-cutoffs-and-identity",
+      "conclusion": "The prefactor has exponent m+1 and the weight has exponent 2m+1. The positive endpoint multiplies P_{p−1} and the subtracted negative endpoint multiplies P_p.",
+      "definitions": "Finset.range p covers n=0 through p−1. Both endpoint terms use the same f and substitute 1−X for t.",
+      "dependencies": "The equality uses the local Legendre recurrence, the endpoint definition and ordinary casts into the rational polynomial ring.",
+      "hypotheses": "The cutoff is any positive integer via 1 ≤ p. This ensures p−1 agrees with ordinary nonnegative subtraction.",
+      "nonvacuity": "The cutoff domain contains p=1 and all higher cutoffs. For m=1 the paper supplies a single family for all those cutoffs in equation (2.4).",
+      "quantifiers": "The cutoff is universal after the family is chosen. The single Lₘ formula and preceding uniform fixed-m cases guide this reading of the paper.",
+      "scope_and_credit": "The equality on p. 10 is the general Cui–Sun conjecture. The pinned TrureTuring theorem proves its positive assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The polynomial equality includes x=1 directly. The x≠1 conditions in two earlier corollaries apply to their quotient expressions.",
+      "clause": "evaluation-at-one",
+      "conclusion": "At x=1 the left side vanishes and the endpoint terms cancel because P_{p−1}(1)=P_p(1)=1.",
+      "definitions": "X is the indeterminate of ℚ[X]. Substituting 1 sends 1−X to zero and both L values evaluate to the common f₀.",
+      "dependencies": "Evaluation uses ℚ[X], the common constant f₀ and P_n(1)=1 from equation (1.2) on p. 1.",
+      "hypotheses": "The conjecture is already multiplied by the power of 1−x, so the printed conjecture has no x≠1 premise.",
+      "nonvacuity": "At x=0 the factor 1−x is nonzero, so the identity is substantive beyond the cancellation at x=1.",
+      "quantifiers": "For each positive cutoff the conclusion is one polynomial equality, so it permits evaluation at any rational input.",
+      "scope_and_credit": "This boundary follows from the cleared conjecture on p. 10 and the Legendre values listed by Cui and Sun on p. 1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d2ac7cc914c63659c830077580176b08ebf169785db1264d872345a8116cd926",
+  "repository": "lean4human/L4H-20261210-071057-90DD-CuiSunLegendreOddPowerTelescoper",
+  "reviewer_operation": "site-review-3NMdPPvMyN_TnccAGI2wEGubH53kMe4PqeJGegW1ugo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions cover the Legendre initial values and recurrence, the positive exponent parameter, the full degree-indexed family of integral polynomials, the signed endpoint definition, and the identity at every positive cutoff. The printed sentence introduces m and p together. The single Lₘ definition with f_i indexed by i at fixed m, and the uniform fixed-m instances in Corollaries 2.1 and 2.5 and Theorems 2.4 and 2.5, support making one coefficient family for all cutoffs explicit. The anchored rows cover both endpoint signs, all exponents, the exact degree-zero convention, and the inclusion of x=1 in the cleared polynomial equality. The Apéry congruence following Remark 4.1 is a separate question already credited as proved.",
+  "source_digest": "cf78815bbb3e9eb0898afb477cc5ed899a9f1cec283d7083af4e2c76a2728e8b",
+  "target_id": "proposition"
+}
