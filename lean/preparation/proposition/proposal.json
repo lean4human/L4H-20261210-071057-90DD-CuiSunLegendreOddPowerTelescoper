@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P_n(x)\\in\\mathbb{Q}[x]$ be the Legendre polynomials defined by\n$$\nP_0(x)=1,\\qquad P_1(x)=x,\\qquad\n(n+1)P_{n+1}(x)=(2n+1)xP_n(x)-nP_{n-1}(x)\\quad(n\\ge 1).\n$$",
+      "id": "legendre-recurrence",
+      "lean_fragment": "noncomputable def cuiSunLegendreOddPowerP : ℕ → ℚ[X]\n  | 0 => 1\n  | 1 => X\n  | n + 2 =>\n      ((C (((2 * (n + 1) + 1 : ℕ) : ℚ)) * X * cuiSunLegendreOddPowerP (n + 1) - C (((n + 1 : ℕ) : ℚ)) * cuiSunLegendreOddPowerP n) * C (1 / ((n + 2 : ℕ) : ℚ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $m$, do there exist polynomials $f_i(s)\\in\\mathbb{Z}[s]$ of exact degree $i$ for $0\\le i<m$ with the following property?",
+      "id": "family-and-exact-degree",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∀ m : ℕ, 1 ≤ m →\n  ∃ f : Fin m → ℤ[X],\n    (∀ i, (f i).natDegree = i.1 ∧ f i ≠ 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Exact degree zero requires $f_0$ to be a nonzero integer constant polynomial.",
+      "id": "nonzero-constant",
+      "lean_fragment": "(∀ i, (f i).natDegree = i.1 ∧ f i ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $q\\in\\mathbb{Z}$, define\n$$\nL_m(q,t)=(2q+1)^{2m}t^m+\\sum_{i=0}^{m-1}f_i\\bigl((2q+1)^2\\bigr)t^i.\n$$",
+      "id": "signed-endpoint-polynomial",
+      "lean_fragment": "noncomputable def cuiSunLegendreOddPowerL (m : ℕ) (f : Fin m → ℤ[X]) (p : ℤ) (t : ℚ[X]) : ℚ[X] :=\n  C (((2 * p + 1 : ℤ) : ℚ) ^ (2 * m)) * t ^ m +\n    ∑ i ∈ (Finset.range m).attach,\n      C (eval₂ (Int.castRingHom ℚ) (((2 * p + 1 : ℤ) : ℚ) ^ 2)\n        (f ⟨i.1, Finset.mem_range.mp i.2⟩)) * t ^ i.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The same family $(f_i)_{0\\le i<m}$ must give the following identity in $\\mathbb{Q}[x]$ for every positive integer $p$.\n$$\n(1-x)^{m+1}\\sum_{n=0}^{p-1}(2n+1)^{2m+1}P_n(x)\n=pL_m(p,1-x)P_{p-1}(x)-pL_m(-p,1-x)P_p(x).\n$$",
+      "id": "uniform-cutoffs-and-identity",
+      "lean_fragment": "∀ p : ℕ, 1 ≤ p →\n        (1 - X) ^ (m + 1) *\n            (∑ n ∈ Finset.range p,\n              C ((2 * n + 1 : ℕ) : ℚ) ^ (2 * m + 1) * cuiSunLegendreOddPowerP n) =\n          C (p : ℚ) * cuiSunLegendreOddPowerL m f (p : ℤ) (1 - X) * cuiSunLegendreOddPowerP (p - 1) -\n            C (p : ℚ) * cuiSunLegendreOddPowerL m f (-(p : ℤ)) (1 - X) * cuiSunLegendreOddPowerP p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Exact degree zero requires $f_0$ to be a nonzero integer constant polynomial. The identity includes $x=1$.",
+      "id": "evaluation-at-one",
+      "lean_fragment": "∀ p : ℕ, 1 ≤ p →\n        (1 - X) ^ (m + 1) *\n            (∑ n ∈ Finset.range p,\n              C ((2 * n + 1 : ℕ) : ℚ) ^ (2 * m + 1) * cuiSunLegendreOddPowerP n) =\n          C (p : ℚ) * cuiSunLegendreOddPowerL m f (p : ℤ) (1 - X) * cuiSunLegendreOddPowerP (p - 1) -\n            C (p : ℚ) * cuiSunLegendreOddPowerL m f (-(p : ℤ)) (1 - X) * cuiSunLegendreOddPowerP p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c07ea9b22d5d73acfc0ab8bc77c10f5bc79c95f9",
+  "reading": {
+    "en": {
+      "contribution": "The target uses a rational polynomial identity to express both signed endpoints and specifies one family of exact-degree integer polynomials for every cutoff at fixed m.",
+      "credit": "Li-Li Cui and Zhi-Hong Sun state Conjecture 2.1 on p. 10 of arXiv:2607.12330v1 and prove the first four cases in §2. The fixed TrureTuring declaration supplies the general proof.",
+      "motivation": "The paper gives endpoint formulas for cubic, fifth, seventh and ninth powers in weighted Legendre sums. Conjecture 2.1 asks for a formula of the same shape at every positive exponent parameter.",
+      "statement": "Let $P_n(x)\\in\\mathbb{Q}[x]$ be the Legendre polynomials defined by\n$$\nP_0(x)=1,\\qquad P_1(x)=x,\\qquad\n(n+1)P_{n+1}(x)=(2n+1)xP_n(x)-nP_{n-1}(x)\\quad(n\\ge 1).\n$$\n\nFor each positive integer $m$, do there exist polynomials $f_i(s)\\in\\mathbb{Z}[s]$ of exact degree $i$ for $0\\le i<m$ with the following property? For $q\\in\\mathbb{Z}$, define\n$$\nL_m(q,t)=(2q+1)^{2m}t^m+\\sum_{i=0}^{m-1}f_i\\bigl((2q+1)^2\\bigr)t^i.\n$$\nThe same family $(f_i)_{0\\le i<m}$ must give the following identity in $\\mathbb{Q}[x]$ for every positive integer $p$.\n$$\n(1-x)^{m+1}\\sum_{n=0}^{p-1}(2n+1)^{2m+1}P_n(x)\n=pL_m(p,1-x)P_{p-1}(x)-pL_m(-p,1-x)P_p(x).\n$$",
+      "title": "Cui–Sun Conjecture 2.1 on integral telescopers for odd-power weighted Legendre sums"
+    },
+    "zh": {
+      "contribution": "该目标在有理系数多项式环中表达带符号的两个端点，并明确固定 m 后，同一族具有指定精确次数的整系数多项式适用于所有正整数截断参数。",
+      "credit": "Li-Li Cui 与 Zhi-Hong Sun 在 arXiv:2607.12330v1 第 10 页提出猜想 2.1，并在第 2 节证明前四个特例。固定的 TrureTuring 声明给出一般命题的证明。",
+      "motivation": "论文给出三次、五次、七次和九次幂加权的勒让德多项式和的端点公式。猜想 2.1 问同一形式能否推广到每个正整数指数参数。",
+      "statement": "令 $P_n(x)\\in\\mathbb{Q}[x]$ 为下列递推式定义的勒让德多项式。\n$$\nP_0(x)=1,\\qquad P_1(x)=x,\\qquad\n(n+1)P_{n+1}(x)=(2n+1)xP_n(x)-nP_{n-1}(x)\\quad(n\\ge 1).\n$$\n\n对每个正整数 $m$，是否存在一族整系数多项式 $f_i(s)\\in\\mathbb{Z}[s]$，其中 $0\\le i<m$ 且 $f_i$ 的次数恰为 $i$，使得下述恒等式成立？对 $q\\in\\mathbb{Z}$，定义\n$$\nL_m(q,t)=(2q+1)^{2m}t^m+\\sum_{i=0}^{m-1}f_i\\bigl((2q+1)^2\\bigr)t^i.\n$$\n要求同一族 $(f_i)_{0\\le i<m}$ 对每个正整数 $p$ 都满足以下 $\\mathbb{Q}[x]$ 中的恒等式。\n$$\n(1-x)^{m+1}\\sum_{n=0}^{p-1}(2n+1)^{2m+1}P_n(x)\n=pL_m(p,1-x)P_{p-1}(x)-pL_m(-p,1-x)P_p(x).\n$$",
+      "title": "Cui–Sun 猜想 2.1：以奇次幂加权的勒让德多项式和"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071057-90DD-CuiSunLegendreOddPowerTelescoper",
+  "review_scope": {
+    "boundary_cases": "Index zero requires a nonzero constant. At p=1 the sum has a single term and the factors are P₀ and P₁. Evaluation at x=1 is included.",
+    "correspondence": {
+      "conclusion": "The cleared identity in ℚ[X] equates the weighted sum through p−1 to two signed endpoint terms with the indicated subtraction.",
+      "correspondence": "The manuscript’s q names the signed argument in the printed Lₘ. The uniform coefficient choice follows the interpretation of the single Lₘ definition and the preceding fixed-m formulas.",
+      "definitions": "The target defines the Legendre recurrence over ℚ and the signed endpoint polynomial using integral f_i evaluated at the square of the affine argument.",
+      "hypotheses": "The exponent parameter m and cutoff p are positive. At fixed m, the family has a nonzero integer polynomial of exact degree i for each 0≤i<m.",
+      "reviewer": "site-review-3NMdPPvMyN_TnccAGI2wEGubH53kMe4PqeJGegW1ugo",
+      "scope": "The target registers the positive assertion of the full conjecture. The paper proves m=1 through 4 and the separately credited TrureTuring theorem covers all positive m.",
+      "source_statement": "Conjecture 2.1, §2, printed and PDF p. 10 of arXiv:2607.12330v1. The Legendre initial values and recurrence are in §1, equation (1.1), p. 1."
+    },
+    "dependencies": "Target imports Mathlib and defines its Legendre and endpoint polynomials locally. The separate solution cites the result from the fixed TrureTuring module.",
+    "domains": "The indices use natural numbers with positivity guards on m and p. The signed endpoint input is an integer and equality takes place in ℚ[X].",
+    "nonvacuity": "The positivity guards admit m=p=1. The explicit nonzero constraint is substantive because Lean gives natural degree zero to the zero polynomial.",
+    "preparer": "site-publication-c07ea9b22d5d73acfc0ab8bc77c10f5bc79c95f9",
+    "reviewer": "site-review-3NMdPPvMyN_TnccAGI2wEGubH53kMe4PqeJGegW1ugo",
+    "source_sha256": "cf78815bbb3e9eb0898afb477cc5ed899a9f1cec283d7083af4e2c76a2728e8b",
+    "target_digest": "6572d71aa691f1d0d52b9524ea4b6c1bd0bcc0e8f13e73be9927433ade0b119a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Li-Li Cui",
+      "Zhi-Hong Sun"
+    ],
+    "locator": "§2, Conjecture 2.1 and the displayed definition of Lₘ, printed and PDF p. 10. The initial values and recurrence are in §1, equation (1.1), p. 1.",
+    "path": "README.md",
+    "prior_credit": "Cui and Sun prove the cases m = 1 and 2 in Corollary 2.1 (equation (2.4), pp. 5–6) and Corollary 2.5 (p. 8) after clearing the displayed denominators. Theorem 2.4 (pp. 9–10) and Theorem 2.5 (p. 10) give m = 3 and 4, respectively. TrureTuring’s pinned declaration D5.S1.Recurrence.Sun.LegendreOddPowerTelescoper.result proves the full conjecture.",
+    "revision": "c07ea9b22d5d73acfc0ab8bc77c10f5bc79c95f9",
+    "sha256": "cf78815bbb3e9eb0898afb477cc5ed899a9f1cec283d7083af4e2c76a2728e8b"
+  },
+  "source_digest": "cf78815bbb3e9eb0898afb477cc5ed899a9f1cec283d7083af4e2c76a2728e8b",
+  "sources": {
+    "README.md": {
+      "sha256": "cf78815bbb3e9eb0898afb477cc5ed899a9f1cec283d7083af4e2c76a2728e8b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Polynomial\n\n/-- Legendre polynomials from equation (1.1). -/\nnoncomputable def cuiSunLegendreOddPowerP : ℕ → ℚ[X]\n  | 0 => 1\n  | 1 => X\n  | n + 2 =>\n      ((C (((2 * (n + 1) + 1 : ℕ) : ℚ)) * X * cuiSunLegendreOddPowerP (n + 1) - C (((n + 1 : ℕ) : ℚ)) * cuiSunLegendreOddPowerP n) * C (1 / ((n + 2 : ℕ) : ℚ)))\n\n/-- The endpoint polynomial from Conjecture 2.1. -/\nnoncomputable def cuiSunLegendreOddPowerL (m : ℕ) (f : Fin m → ℤ[X]) (p : ℤ) (t : ℚ[X]) : ℚ[X] :=\n  C (((2 * p + 1 : ℤ) : ℚ) ^ (2 * m)) * t ^ m +\n    ∑ i ∈ (Finset.range m).attach,\n      C (eval₂ (Int.castRingHom ℚ) (((2 * p + 1 : ℤ) : ℚ) ^ 2)\n        (f ⟨i.1, Finset.mem_range.mp i.2⟩)) * t ^ i.1\n\n/-- Cui-Sun Conjecture 2.1, with one coefficient family for each positive m. -/\ndef wishpool_target_prop : Prop := ∀ m : ℕ, 1 ≤ m →\n  ∃ f : Fin m → ℤ[X],\n    (∀ i, (f i).natDegree = i.1 ∧ f i ≠ 0) ∧\n      ∀ p : ℕ, 1 ≤ p →\n        (1 - X) ^ (m + 1) *\n            (∑ n ∈ Finset.range p,\n              C ((2 * n + 1 : ℕ) : ℚ) ^ (2 * m + 1) * cuiSunLegendreOddPowerP n) =\n          C (p : ℚ) * cuiSunLegendreOddPowerL m f (p : ℤ) (1 - X) * cuiSunLegendreOddPowerP (p - 1) -\n            C (p : ℚ) * cuiSunLegendreOddPowerL m f (-(p : ℤ)) (1 - X) * cuiSunLegendreOddPowerP p\n",
+    "state": "preparing",
+    "target_digest": "6572d71aa691f1d0d52b9524ea4b6c1bd0bcc0e8f13e73be9927433ade0b119a"
+  },
+  "target_id": "proposition"
+}
